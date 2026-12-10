@@ -43,7 +43,7 @@ def GetMesh(filename):
         cx, cy, cz = NodesCoordinates[(NodeC-1)*3:(NodeC)*3]
         Normal = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay)
         if Normal < 0 : #need to reverse the element
-            raise TypeError("Wrong definition of the mesh (reverse normal)")
+            TypeError("Wrong definition of the mesh (reverse normal)")
             tempo = elemNodeTags[i*3+1]
             elemNodeTags[i*3+1] = elemNodeTags[i*3+2]
             elemNodeTags[i*3+2] = tempo
