@@ -3,7 +3,7 @@ $MeshFormat
 $EndMeshFormat
 $PhysicalNames
 2
-1 2 "contour "
+1 2 "contour"
 2 3 "domaine"
 $EndPhysicalNames
 $Nodes
