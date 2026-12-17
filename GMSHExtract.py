@@ -3,6 +3,7 @@ import numpy as np
 import os, sys
 from tkinter import filedialog
 
+
 def GetMesh(filename):
     gmsh.initialize(argv=[])
     gmsh.option.setNumber('General.Verbosity', 1) # 1: +errors, 2: +warnings, 3: +direct, 4: +information, 5: +status, 99: +debug)
