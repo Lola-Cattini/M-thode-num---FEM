@@ -5,6 +5,7 @@ Disk(1) = {0, 0, 0, 50, 50};
 
 // Disque intérieur de rayon 48 mm
 Disk(2) = {0, 0, 0, 48, 48};
+<<<<<<< Updated upstream
 
 // Soustraction du disque intérieur
 BooleanDifference{ Surface{1}; Delete; }{ Surface{2}; Delete; }
@@ -26,3 +27,4 @@ Mesh.ElementOrder = 1;
 // Format du maillage
 Mesh.MshFileVersion = 2.2;
 Mesh.SaveAll = 0;
+
