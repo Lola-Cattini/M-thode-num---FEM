@@ -1,58 +1,71 @@
-// Gmsh project created on Sun Dec 20 08:46:08 2026
+// Section de passerelle - geometrie 2D pour elements finis T3
+// Toutes les dimensions sont en mm.
 SetFactory("OpenCASCADE");
-//+
-Point(1) = {0, 0, 0, 1.0};
-//+
-Point(2) = {25, 25, 0, 1.0};
-//+
-Point(3) = {0, 2200, 0, 1.0};
-//+
-Point(4) = {25, 2175, 0, 1.0};
-//+
-Point(5) = {1100, 0, 0, 1.0};
-//+
-Point(6) = {1075, 25, 0, 1.0};
-//+
-Point(7) = {1075, 2075, 0, 1.0};
-//+
-Point(8) = {1075, 2175, 0, 1.0};
-//+
-Point(9) = {1100, 2200, 0, 1.0};
-//+
-Point(10) = {1100, 845, 0, 1.0};
-//+
-Point(11) = {1100, 955, 0, 1.0};
-//+
-Point(12) = {6100, 845, 0, 1.0};
-//+
-Point(13) = {6100, 955, 0, 1.0};
-//+
-Line(1) = {3, 9};
-//+
-Line(2) = {4, 8};
-//+
-Line(3) = {1, 5};
-//+
-Line(4) = {6, 2};
-//+
-Line(5) = {2, 4};
-//+
-Line(6) = {3, 1};
-//+
-Line(7) = {6, 8};
-//+
-Line(8) = {9, 5};
-//+
-Line(9) = {10, 12};
-//+
-Line(10) = {12, 13};
-//+
-Line(11) = {13, 11};
-//+
-Recursive Delete {
-  Point{7}; 
-}
-//+
-Physical Curve("contour_interieur", 12) = {5, 7, 4, 2};
-//+
-Physical Curve("contour_exterieur", 13) = {1, 6, 3, 8, 9, 11, 10};
+
+// -----------------------
+// Parametres geometriques
+// -----------------------
+B = 1100;       // largeur exterieure du caisson
+H = 2200;       // hauteur exterieure du caisson
+ec = 25;     // epaisseur des parois du caisson
+L = 5000;       // longueur de la partie horizontale a droite du caisson
+ep = 110;     // epaisseur de la partie horizontale
+yc = 900;      // position verticale de l'axe de la partie horizontale
+h = 12.5;       // taille caracteristique du maillage
+
+// --------------------------------------------
+// Contour exterieur de la section (8 segments)
+// --------------------------------------------
+Point(1) = {0,   0,       0, h};
+Point(2) = {B,   0,       0, h};
+Point(3) = {B,   yc-ep/2, 0, h};
+Point(4) = {B+L, yc-ep/2, 0, h};
+Point(5) = {B+L, yc+ep/2, 0, h};
+Point(6) = {B,   yc+ep/2, 0, h};
+Point(7) = {B,   H,       0, h};
+Point(8) = {0,   H,       0, h};
+
+Line(1) = {1, 2};
+Line(2) = {2, 3};
+Line(3) = {3, 4};
+Line(4) = {4, 5};
+Line(5) = {5, 6};
+Line(6) = {6, 7};
+Line(7) = {7, 8};
+Line(8) = {8, 1};
+
+// -------------------------------------------
+// Contour interieur du caisson (le vide)
+// -------------------------------------------
+Point(9)  = {ec,   ec,   0, h};
+Point(10) = {ec,   H-ec, 0, h};
+Point(11) = {B-ec, H-ec, 0, h};
+Point(12) = {B-ec, ec,   0, h};
+
+Line(9)  = {9, 10};
+Line(10) = {10, 11};
+Line(11) = {11, 12};
+Line(12) = {12, 9};
+
+// ------------------------------------
+// Surface de matiere avec le vide
+// ------------------------------------
+Curve Loop(1) = {1, 2, 3, 4, 5, 6, 7, 8};
+Curve Loop(2) = {9, 10, 11, 12};
+Plane Surface(1) = {1, 2};
+
+// -----------------
+// Groupes physiques
+// -----------------
+Physical Curve("contour_exterieur", 1) = {1, 2, 3, 4, 5, 6, 7, 8};
+Physical Curve("contour_interieur", 2) = {9, 10, 11, 12};
+Physical Surface("domaine", 3) = {1};
+
+// -------------------
+// Parametres maillage
+// -------------------
+Mesh.MeshSizeMin = h;
+Mesh.MeshSizeMax = h;
+Mesh.ElementOrder = 1;      // triangles lineaires T3
+Mesh.MshFileVersion = 2.2;  // format compatible avec GMSHExtract.py
+Mesh.SaveAll = 0;
