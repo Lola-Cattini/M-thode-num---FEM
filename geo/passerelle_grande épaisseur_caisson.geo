@@ -54,3 +54,7 @@ Line(9) = {11, 13};
 Line(10) = {13, 14};
 //+
 Line(11) = {14, 12};
+//+
+Physical Curve("contour_interieur", 12) = {3, 2, 4, 1};
+//+
+Physical Curve("contour_exterieur", 13) = {7, 8, 5, 6, 9, 11, 10};
